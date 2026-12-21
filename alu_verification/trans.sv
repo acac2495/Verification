@@ -6,7 +6,7 @@ typedef enum bit [OW-1:0] {ADD, SUB, MUL, AND, OR, XOR, SLL, SRL} ops_e;
 class Transaction;
     rand bit [DW-1:0] in1, in2;
     rand ops_e opcode;
-    bit [DW-1:0] res;
+    logic [DW-1:0] res;
     int id;
     static int count;
 

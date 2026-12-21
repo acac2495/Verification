@@ -23,6 +23,7 @@ class Monitor;
                 tr.in2 = aluif.mcb.in2;
                 tr.opcode = ops_e'(aluif.mcb.opcode);
                 pending.push_back(tr);
+                continue;
             end
 
             if(aluif.mcb.out_valid == 1) begin
@@ -33,8 +34,7 @@ class Monitor;
                 else begin
                     tr = pending.pop_front();
                     tr.res = aluif.mcb.out;
-                    mtr2chk.put(t);
-                    -> mtr_chk_hs;
+                    mtr2chk.put(tr);
                 end
             end
         end

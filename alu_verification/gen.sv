@@ -10,7 +10,6 @@ class Generator;
     virtual task run(input int num_tr = 10);
         repeat(num_tr) begin
             `SV_RAND_CHECK(blueprint.randomize());
-            blueprint.post_randomize();
             gen2drv.put(blueprint.copy());
         end
     endtask

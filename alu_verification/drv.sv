@@ -10,6 +10,8 @@ class Driver;
     endfunction
 
     virtual task run(input int num_tr = 10);
+        reset(3);
+        @(aluif.cb);
         repeat(num_tr) begin
             gen2drv.get(tr);
             drive(tr);
@@ -36,6 +38,7 @@ class Driver;
         aluif.cb.in1 <= 0;
         aluif.cb.in2 <= 0;
         aluif.cb.opcode <= 0;
+        aluif.cb.in_valid <= 0;
         repeat(n_cycles) begin
             @(aluif.cb);
         end

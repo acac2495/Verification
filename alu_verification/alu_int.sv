@@ -9,7 +9,7 @@ interface alu_if(input logic clk);
     clocking cb @(posedge clk);
         default input #1 output #1;
         output rst, in_valid, in1, in2, opcode;
-        output out, in_ready, out_valid;
+        input out, in_ready, out_valid;
     endclocking
 
     clocking mcb @(posedge clk);

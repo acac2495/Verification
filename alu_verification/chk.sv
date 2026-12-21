@@ -10,11 +10,10 @@ class Check;
 
     virtual task run();
         forever begin
-            @(mtr_chk_hs);
             scb2chk.get(exp);
             mtr2chk.get(act);
             checked++;
-            if(exp.res != act.res) begin
+            if(exp.res !== act.res) begin
                 $display("Error");
                 exp.display("Expected");
                 act.display("Actual");
